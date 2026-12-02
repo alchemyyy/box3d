@@ -335,6 +335,7 @@ static b3CastOutput BruteForceShapeCast( const b3HeightFieldData* hf, const b3Sh
 		pair.translationB = input->translation;
 		pair.maxFraction = bestFraction;
 		pair.canEncroach = input->canEncroach;
+		pair.ignoreInitialOverlap = input->ignoreInitialOverlap;
 
 		b3CastOutput out = b3ShapeCast( &pair );
 		if ( out.hit && out.fraction < bestFraction )

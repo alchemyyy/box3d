@@ -64,6 +64,10 @@ the full capsule generating an overlap. This lets the mover slide along walls
 and floors it is already resting against without stopping dead at the first
 frame.
 
+A shape the mover starts out overlapping is passed through: `b3World_CollideMover`
+and `b3SolvePlanes` push the mover out of it. Of a mesh, only the triangles the
+mover starts in are passed through, and the cast goes on to the others.
+
 The optional `b3MoverFilterFcn` callback lets you exclude specific shapes from
 the cast (e.g., ignore triggers, teammates, or one-way platforms):
 

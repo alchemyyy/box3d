@@ -348,6 +348,7 @@ b3CastOutput b3ShapeCastCapsule( const b3Capsule* capsule, const b3ShapeCastInpu
 	pairInput.translationB = input->translation;
 	pairInput.maxFraction = input->maxFraction;
 	pairInput.canEncroach = input->canEncroach;
+	pairInput.ignoreInitialOverlap = input->ignoreInitialOverlap;
 
 	b3CastOutput output = b3ShapeCast( &pairInput );
 	return output;

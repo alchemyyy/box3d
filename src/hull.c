@@ -2826,6 +2826,7 @@ b3CastOutput b3ShapeCastHull( const b3HullData* shape, const b3ShapeCastInput* i
 	pairInput.translationB = input->translation;
 	pairInput.maxFraction = input->maxFraction;
 	pairInput.canEncroach = input->canEncroach;
+	pairInput.ignoreInitialOverlap = input->ignoreInitialOverlap;
 
 	b3CastOutput output = b3ShapeCast( &pairInput );
 	return output;

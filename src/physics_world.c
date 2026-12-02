@@ -3865,6 +3865,10 @@ float b3World_CastMover( b3WorldId worldId, b3Pos origin, const b3Capsule* mover
 	worldContext.input.translation = translation;
 	worldContext.input.maxFraction = 1.0f;
 	worldContext.input.canEncroach = mover->radius > 0.0f;
+	// The callback ignores a shape the cast hits at once, as the mover is pushed out of what it starts in.
+	// A mesh then goes on to its other triangles: the first triangle the mover starts in would otherwise
+	// end the mesh's cast at once, and the whole mesh would be ignored
+	worldContext.input.ignoreInitialOverlap = true;
 
 	// Bound the capsule in origin relative space then lift to a conservative world float box
 	b3Vec3 centers[2] = { mover->center1, mover->center2 };

@@ -3151,6 +3151,7 @@ b3CastOutput b3ShapeCastMesh( const b3Mesh* mesh, const b3ShapeCastInput* input 
 					pairInput.maxFraction = bestOutput.fraction;
 					pairInput.translationB = input->translation;
 					pairInput.canEncroach = input->canEncroach;
+					pairInput.ignoreInitialOverlap = input->ignoreInitialOverlap;
 
 					b3CastOutput pairOutput = b3ShapeCast( &pairInput );
 

@@ -876,6 +876,7 @@ static float b3CompoundShapeCastCallback( const b3BoxCastInput* input, int proxy
 	localInput.translation = b3InvRotateVector( child.transform.q, shapeInput->translation );
 	localInput.maxFraction = input->maxFraction;
 	localInput.canEncroach = shapeInput->canEncroach;
+	localInput.ignoreInitialOverlap = shapeInput->ignoreInitialOverlap;
 
 	b3CastOutput output = { 0 };
 

@@ -991,6 +991,7 @@ b3CastOutput b3ShapeCastHeightField( const b3HeightFieldData* heightField, const
 	pairInput.transform = b3Transform_identity;
 	pairInput.translationB = input->translation;
 	pairInput.canEncroach = input->canEncroach;
+	pairInput.ignoreInitialOverlap = input->ignoreInitialOverlap;
 
 	b3AABB castBounds;
 	castBounds.lowerBound = b3Sub( b3Min( centerStart, centerEnd ), shapeExtents );

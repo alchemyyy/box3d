@@ -310,6 +310,13 @@ Per-shape cast functions: `b3ShapeCastSphere`, `b3ShapeCastCapsule`,
 `b3ShapeCastHull`, `b3ShapeCastMesh`, `b3ShapeCastHeightField`,
 `b3ShapeCastCompound`.
 
+A cast that starts overlapping a shape hits it at once, at fraction zero and
+without a normal. For a mesh or a height field that is the first triangle the
+cast starts in, and the cast finds none of the others. Set `ignoreInitialOverlap`
+to pass through what the cast starts in instead: a convex shape is then no hit,
+and a mesh or a height field goes on to its other triangles. A mover's sweep wants
+this, as it is pushed out of what it starts in.
+
 For the most general form — sweeping one proxy against another — use
 `b3ShapeCast` with a `b3ShapeCastPairInput`. All shape cast functions call this
 internally.

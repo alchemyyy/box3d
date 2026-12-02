@@ -1639,6 +1639,12 @@ typedef struct b3ShapeCastInput
 	/// Allow shape cast to encroach when initially touching. This only works if the radius is
 	/// greater than zero.
 	bool canEncroach;
+
+	/// Pass through what the cast starts overlapping: a convex shape is no hit, and a mesh or a height
+	/// field goes on to its other triangles. Otherwise the first triangle the cast starts in ends the
+	/// cast at fraction zero and hides the rest of the shape. A mover's sweep wants this, as what it
+	/// starts in it is pushed out of.
+	bool ignoreInitialOverlap;
 } b3ShapeCastInput;
 
 /// Input for sweeping an AABB through a dynamic tree. The box is in the tree's world float frame.
@@ -1783,6 +1789,7 @@ typedef struct b3ShapeCastPairInput
 	b3Vec3 translationB;   ///< The translation of shape B, in A's frame
 	float maxFraction;	   ///< The fraction of the translation to consider, typically 1
 	bool canEncroach;	   ///< Allows shapes with a radius to move slightly closer if already touching
+	bool ignoreInitialOverlap; ///< A start overlapping shape A is no hit
 } b3ShapeCastPairInput;
 
 /// Input for b3ShapeDistance

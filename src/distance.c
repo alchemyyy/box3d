@@ -1120,6 +1120,12 @@ b3CastOutput b3ShapeCast( const b3ShapeCastPairInput* input )
 				else
 				{
 					// Initial overlap
+					if ( input->ignoreInitialOverlap )
+					{
+						// Passed through: the caller goes on to what lies beyond
+						return output;
+					}
+
 					output.hit = true;
 
 					// Compute a common point

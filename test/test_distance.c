@@ -70,6 +70,7 @@ static int ShapeCastTest( void )
 	input.translationB = (b3Vec3){ -2.0f, 0.0f };
 	input.maxFraction = 1.0f;
 	input.canEncroach = false;
+	input.ignoreInitialOverlap = false;
 
 	b3CastOutput output = b3ShapeCast( &input );
 
@@ -96,6 +97,7 @@ static b3ShapeCastPairInput EncroachCastInput( b3Vec3 translationB )
 	input.translationB = translationB;
 	input.maxFraction = 1.0f;
 	input.canEncroach = true;
+	input.ignoreInitialOverlap = false;
 	return input;
 }
 

@@ -211,6 +211,7 @@ b3CastOutput b3ShapeCastSphere( const b3Sphere* sphere, const b3ShapeCastInput* 
 	pairInput.translationB = input->translation;
 	pairInput.maxFraction = input->maxFraction;
 	pairInput.canEncroach = input->canEncroach;
+	pairInput.ignoreInitialOverlap = input->ignoreInitialOverlap;
 
 	b3CastOutput output = b3ShapeCast( &pairInput );
 	return output;

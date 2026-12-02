@@ -1755,6 +1755,7 @@ public:
 		input.translationB = m_translation;
 		input.maxFraction = 0.970617533;
 		input.canEncroach = false;
+		input.ignoreInitialOverlap = false;
 
 		b3CastOutput output = b3ShapeCast( &input );
 
